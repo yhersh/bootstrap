@@ -11,6 +11,5 @@ id_rsa*
 credentials.json
 coverage/
 
-# yhersh runtime writes session state here; only config.yaml is tracked
-.yhersh/*
-!.yhersh/config.yaml
+# Local agent runtime state (legacy)
+.yhersh/
