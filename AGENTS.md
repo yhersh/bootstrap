@@ -5,16 +5,16 @@ Public, secretless stage-zero bootstrap scripts served from `bootstrap.yaronhers
 ## Workflow
 
 - **Ticket-first:** Tie repo changes to a GitHub issue in this repo (search open issues, reuse a match or create one first) and link it in the PR (`Fixes #N` / `Refs #N`). Exempt: pure Q&A, merge/label ops on an existing linked PR, or an explicit owner skip.
-- **Branch & merge:** Work on a feature branch and rebase-merge via `pack-merge-safe <pr>` (from `yhersh-packs`). Never force-push `main`; verify rebase-merged work by patch/content, not pre-rebase SHAs.
+- **Branch & merge:** Work on a feature branch and rebase-merge via `loom merge-safe <pr>` (from `loom`). Never force-push `main`; verify rebase-merged work by patch/content, not pre-rebase SHAs.
 - **Local verification (merge gate):** Run `npm test` before pushing or merging. Local CI is the merge gate; GitHub-hosted Actions stay disabled or `workflow_dispatch`-only.
-- **Pre-push guards (`yhersh-packs`):**
+- **Pre-push guards (`loom`):**
   ```bash
-  pack-secret-scan
-  pack-file-size
+  loom secret-scan
+  loom file-size
   npm test
   ```
   Aim for `<=400` lines per source file; split files `>800` lines in a pure-move PR before behavior changes (generated, vendored, lock, fixture, and changelog files exempt). Keep PRs under ~500 lines.
-- **Review:** Agentic only — never request human reviewers or approvals. Run `pack-ocr-review --preflight` then `pack-ocr-review` on demand when reviewing a PR (paid bots are optional extras, triggered only explicitly). Automatic PR-open review bots stay off; never enable or recommend enabling them.
+- **Review:** Agentic only — never request human reviewers or approvals. Run `loom ocr-review --preflight` then `loom ocr-review` on demand when reviewing a PR (paid bots are optional extras, triggered only explicitly). Automatic PR-open review bots stay off; never enable or recommend enabling them.
 - **Secrets:** Never read, print, commit, or pass credentials through `argv`; supply secrets only through environment wrappers.
 - **Attribution:** Include an honest `Co-Authored-By:` trailer attributing whichever AI authored the commit.
 
